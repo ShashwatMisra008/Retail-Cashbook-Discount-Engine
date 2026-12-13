@@ -1,0 +1,5 @@
+policy_version: "2.0.0"
+eligibility_min_age: 18
+senior_min_age: 60
+senior_discount_percent: 20.0
+default_gst_percent: 5.0
