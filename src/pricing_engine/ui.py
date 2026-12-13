@@ -65,7 +65,7 @@ with tab_billing:
         )
         result = evaluate_pricing(payload, policy=policy)
 
-        if st.button("Post Bill to Cashbook", type="primary", use_container_width=True):
+        if st.button("Post Bill to Cashbook", type="primary", width="stretch"):
             if unit_price <= 0:
                 st.error("Enter a unit price greater than ₹0.00 before posting a bill.")
             else:
@@ -101,7 +101,7 @@ with tab_billing:
                 ],
             }
         )
-        st.dataframe(breakdown_df, hide_index=True, use_container_width=True)
+        st.dataframe(breakdown_df, hide_index=True, width="stretch")
 
 # --- TAB 2: CASHBOOK & DRAWER ---
 with tab_cashbook:
@@ -126,7 +126,7 @@ with tab_cashbook:
         move_amount = st.number_input("Movement Amount (₹)", min_value=0.0, value=0.0, step=50.0)
         move_note = st.text_input("Reason / Voucher Note", placeholder="e.g., Tea/snacks or change float")
 
-    if st.button("Record Cash Movement", use_container_width=True):
+    if st.button("Record Cash Movement", width="stretch"):
         if move_amount <= 0:
             st.warning("Enter an amount greater than ₹0.00 to record a movement.")
         else:
@@ -174,7 +174,7 @@ with tab_cashbook:
 
     ledger_df = cashbook.to_dataframe()
     st.markdown("**Cashbook Ledger**")
-    st.dataframe(ledger_df, use_container_width=True)
+    st.dataframe(ledger_df, width="stretch")
 
     if not ledger_df.empty:
         csv_bytes = ledger_df.to_csv(index=False).encode("utf-8")
@@ -197,7 +197,7 @@ with tab_features:
         ]
     )
     featured_df = build_customer_features(sample_df, feature_version="1.0.0")
-    st.dataframe(featured_df, use_container_width=True)
+    st.dataframe(featured_df, width="stretch")
 
     if st.button("Save Feature Snapshot (JSON)"):
         saved_path = save_feature_snapshot(featured_df, feature_version="1.0.0")
